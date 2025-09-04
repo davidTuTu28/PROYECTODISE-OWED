@@ -1,0 +1,235 @@
+<template>
+  <div class="ofertas-container">
+   
+    <h2 class="titulo">OFERTAS:</h2>
+
+    
+    <div class="tabs">
+      <button
+        v-for="(categoria, index) in categorias"
+        :key="index"
+        :class="{ active: categoria === categoriaSeleccionada }"
+        @click="categoriaSeleccionada = categoria"
+      >
+        {{ categoria }}
+      </button>
+    </div>
+
+    <!-- Carrusel no tocar pq si se daña yaper -->
+    <div class="carousel">
+      <button class="carousel-btn left" @click="prevSlide">&#10094;</button>
+
+      <div class="carousel-track">
+        <div
+          v-for="(producto, index) in productosFiltrados"
+          :key="index"
+          class="producto"
+        >
+          <img :src="producto.imagen" alt="Producto" class="producto-img" />
+          <h3 class="producto-nombre">{{ producto.nombre }}</h3>
+          <p class="producto-marca">{{ producto.marca }}</p>
+
+          <p class="precio">
+            <span class="precio-actual">${{ producto.precio }}</span>
+            <span v-if="producto.descuento" class="precio-anterior">
+              ${{ producto.descuento }}
+            </span>
+          </p>
+
+          <div class="cantidad">
+            <button @click="disminuir(producto)">-</button>
+            <span>{{ producto.cantidad }}</span>
+            <button @click="aumentar(producto)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="carousel-btn right" @click="nextSlide">&#10095;</button>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref, computed } from "vue";
+
+// Categorías de los productos  aja
+const categorias = ["Refrigerantes", "Aceites", "Amortiguadores"];
+const categoriaSeleccionada = ref("Aceites");
+
+
+const productos = ref([
+  {
+    nombre: "Aceite 10W30 SP CUAR",
+    marca: "ACDelco",
+    precio: "40.580",
+    descuento: "45.689",
+    cantidad: 1,
+    categoria: "Aceites",
+    imagen: "https://lubrialf.com/wp-content/uploads/2024/08/82.png", 
+  },
+  {
+    nombre: "Aceite Caja MEC-Trans 80W90",
+    marca: "ACDelco",
+    precio: "118.815",
+    descuento: "132.017",
+    cantidad: 1,
+    categoria: "Aceites",
+    imagen: "https://autoxpert.co/wp-content/uploads/2024/09/aceite_auto_special25w50ak.png",
+  },
+  {
+    nombre: "Grasa Premium Litio",
+    marca: "ACDelco",
+    precio: "27.490",
+    descuento: "30.544",
+    cantidad: 1,
+    categoria: "Aceites",
+    imagen: "https://ar.moovelub.com/mobil/grasa-para-automovil/images/00000000308.png",
+  },
+  {
+    nombre: "Aceite 5W30 Cuarto",
+    marca: "Motorcraft",
+    precio: "37.639",
+    descuento: "41.021",
+    cantidad: 1,
+    categoria: "Aceites",
+    imagen: "https://autoxpert.co/wp-content/uploads/2024/09/aceite-mobil.png",
+  },
+]);
+
+// Filtrar productos según la categoría no  funciona 
+const productosFiltrados = computed(() =>
+  productos.value.filter((p) => p.categoria === categoriaSeleccionada.value)
+);
+
+// Métodos
+const aumentar = (producto) => {
+  producto.cantidad++;
+};
+
+const disminuir = (producto) => {
+  if (producto.cantidad > 1) producto.cantidad--;
+};
+
+// Carrusel para futuro mover slides
+const nextSlide = () => {};
+const prevSlide = () => {};
+</script>
+
+<style scoped>
+.ofertas-container {
+  text-align: center;
+  margin: 20px auto;
+  padding: 20px;
+  max-width: 1200px;
+}
+
+.titulo {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.tabs button {
+  padding: 8px 20px;
+  border: 1px solid #007bff;
+  background: white;
+  color: #007bff;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.tabs button.active {
+  background: #007bff;
+  color: white;
+}
+
+.carousel {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 10px;
+}
+
+.producto {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 15px;
+  width: 200px;
+  text-align: center;
+}
+
+.producto-img {
+  max-width: 100%;
+  height: 150px;
+  object-fit: contain;
+}
+
+.producto-nombre {
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+.producto-marca {
+  color: #777;
+  font-size: 13px;
+}
+
+.precio {
+  margin: 10px 0;
+}
+
+.precio-actual {
+  font-weight: bold;
+  color: #28a745;
+}
+
+.precio-anterior {
+  text-decoration: line-through;
+  color: #888;
+  font-size: 13px;
+  margin-left: 5px;
+}
+
+.cantidad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.cantidad button {
+  border: none;
+  background: #007bff;
+  color: white;
+  font-size: 18px;
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.carousel-btn {
+  background: rgba(0, 0, 0, 0.2);
+  border: none;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+  padding: 5px 10px;
+}
+</style>
