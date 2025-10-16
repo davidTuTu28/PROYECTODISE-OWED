@@ -2,8 +2,9 @@
   <header class="banner">
     <div class="top-bar">
      
-      <img src="@/assets/logo.png" alt="Logo" class="logo" />
-
+     <router-link to="/" class="logo-link">
+        <img src="@/assets/logo.png" alt="Logo" class="logo" />
+      </router-link>
       
       <nav class="menu">
         <div class="menu-wrapper">

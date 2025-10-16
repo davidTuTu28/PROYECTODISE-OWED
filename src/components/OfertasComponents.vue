@@ -76,7 +76,7 @@ export default {
           descuento: "132.017",
           cantidad: 1,
           categoria: "Aceites",
-          imagen: "https://autoxpert.co/wp-content/uploads/2024/09/aceite_auto_special25w50ak.png",
+          imagen: "https://iasociadas.vteximg.com.br/arquivos/ids/184500-427-427/52135394-_2.jpg?v=638799754082500000",
         },
         {
           nombre: "Grasa Premium Litio",
@@ -94,7 +94,7 @@ export default {
           descuento: "41.021",
           cantidad: 1,
           categoria: "Aceites",
-          imagen: "https://autoxpert.co/wp-content/uploads/2024/09/aceite-mobil.png",
+          imagen: "https://autopla1.b-cdn.net/wp-content/uploads/2020/10/5w30-xe-Mobil-1.jpg",
         },
         {
           nombre: "Refrigerante Verde Concentrado",
@@ -103,7 +103,7 @@ export default {
           descuento: "30.000",
           cantidad: 1,
           categoria: "Refrigerantes",
-          imagen: "https://example.com/refrigerante.png",
+          imagen: "https://http2.mlstatic.com/D_NQ_NP_762706-MCO46155718687_052021-O.webp",
         },
         {
           nombre: "Amortiguador Delantero",
@@ -112,7 +112,7 @@ export default {
           descuento: "180.000",
           cantidad: 1,
           categoria: "Amortiguadores",
-          imagen: "https://example.com/amortiguador.png",
+          imagen: "https://aldauto.co/wp-content/uploads/2024/09/81.png",
         },
       ],
       carouselTrack: null,

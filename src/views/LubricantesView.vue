@@ -57,14 +57,14 @@ export default {
           marca: "Motorcraft",
           precio: "37.639",
           cantidad: 1,
-          imagen: "https://autoxpert.co/wp-content/uploads/2024/09/aceite-mobil.png",
+          imagen: "https://autopla1.b-cdn.net/wp-content/uploads/2020/10/5w30-xe-Mobil-1.jpg",
         },
         {
           nombre: "Aceite Caja MEC-Trans 80W90",
           marca: "ACDelco",
           precio: "118.815",
           cantidad: 1,
-          imagen: "https://autoxpert.co/wp-content/uploads/2024/09/aceite_auto_special25w50ak.png",
+          imagen: "https://media.falabella.com/sodimacCO/525214/public",
         },
         {
           nombre: "Grasa Premium Litio",
@@ -78,14 +78,14 @@ export default {
           marca: "Castrol",
           precio: "45.000",
           cantidad: 1,
-          imagen: "https://example.com/aceite-atf.png",
+          imagen: "https://media.falabella.com/sodimacCO/705452/public",
         },
         {
           nombre: "Refrigerante Concentrado",
           marca: "Prestone",
           precio: "25.000",
           cantidad: 1,
-          imagen: "https://example.com/refrigerante.png",
+          imagen: "https://tienda.heroesdeltimon.com/cdn/shop/files/REFRIGERANTE-COMPLEAT-ES-PG-CONCENTRADO-CC2830.jpg?v=1703726794",
         },
       ],
     };
