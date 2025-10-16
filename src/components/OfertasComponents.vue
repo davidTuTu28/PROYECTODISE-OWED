@@ -19,7 +19,7 @@
     <div class="carousel">
       <button class="carousel-btn left" @click="prevSlide">&#10094;</button>
 
-      <div class="carousel-track">
+      <div class="carousel-track" ref="carouselTrack">
         <div
           v-for="(producto, index) in productosFiltrados"
           :key="index"
@@ -41,6 +41,8 @@
             <span>{{ producto.cantidad }}</span>
             <button @click="aumentar(producto)">+</button>
           </div>
+
+          <button class="btn-añadir" @click="addToCart(producto)">Añadir al Carrito</button>
         </div>
       </div>
 
@@ -49,70 +51,109 @@
   </div>
 </template>
 
-<script setup>
-import { ref, computed } from "vue";
+<script>
+import { useCartStore } from '@/stores/cart'
 
-// Categorías de los productos  aja
-const categorias = ["Refrigerantes", "Aceites", "Amortiguadores"];
-const categoriaSeleccionada = ref("Aceites");
-
-
-const productos = ref([
-  {
-    nombre: "Aceite 10W30 SP CUAR",
-    marca: "ACDelco",
-    precio: "40.580",
-    descuento: "45.689",
-    cantidad: 1,
-    categoria: "Aceites",
-    imagen: "https://lubrialf.com/wp-content/uploads/2024/08/82.png", 
+export default {
+  name: "OfertasComponents",
+  data() {
+    return {
+      categoriaSeleccionada: "Aceites",
+      productos: [
+        {
+          nombre: "Aceite 10W30 SP CUAR",
+          marca: "ACDelco",
+          precio: "40.580",
+          descuento: "45.689",
+          cantidad: 1,
+          categoria: "Aceites",
+          imagen: "https://lubrialf.com/wp-content/uploads/2024/08/82.png",
+        },
+        {
+          nombre: "Aceite Caja MEC-Trans 80W90",
+          marca: "ACDelco",
+          precio: "118.815",
+          descuento: "132.017",
+          cantidad: 1,
+          categoria: "Aceites",
+          imagen: "https://autoxpert.co/wp-content/uploads/2024/09/aceite_auto_special25w50ak.png",
+        },
+        {
+          nombre: "Grasa Premium Litio",
+          marca: "ACDelco",
+          precio: "27.490",
+          descuento: "30.544",
+          cantidad: 1,
+          categoria: "Aceites",
+          imagen: "https://ar.moovelub.com/mobil/grasa-para-automovil/images/00000000308.png",
+        },
+        {
+          nombre: "Aceite 5W30 Cuarto",
+          marca: "Motorcraft",
+          precio: "37.639",
+          descuento: "41.021",
+          cantidad: 1,
+          categoria: "Aceites",
+          imagen: "https://autoxpert.co/wp-content/uploads/2024/09/aceite-mobil.png",
+        },
+        {
+          nombre: "Refrigerante Verde Concentrado",
+          marca: "Prestone",
+          precio: "25.000",
+          descuento: "30.000",
+          cantidad: 1,
+          categoria: "Refrigerantes",
+          imagen: "https://example.com/refrigerante.png",
+        },
+        {
+          nombre: "Amortiguador Delantero",
+          marca: "Monroe",
+          precio: "150.000",
+          descuento: "180.000",
+          cantidad: 1,
+          categoria: "Amortiguadores",
+          imagen: "https://example.com/amortiguador.png",
+        },
+      ],
+      carouselTrack: null,
+    };
   },
-  {
-    nombre: "Aceite Caja MEC-Trans 80W90",
-    marca: "ACDelco",
-    precio: "118.815",
-    descuento: "132.017",
-    cantidad: 1,
-    categoria: "Aceites",
-    imagen: "https://autoxpert.co/wp-content/uploads/2024/09/aceite_auto_special25w50ak.png",
+  computed: {
+    categorias() {
+      return ["Refrigerantes", "Aceites", "Amortiguadores"];
+    },
+    productosFiltrados() {
+      return this.productos.filter((p) => p.categoria === this.categoriaSeleccionada);
+    },
+    cartStore() {
+      return useCartStore();
+    },
   },
-  {
-    nombre: "Grasa Premium Litio",
-    marca: "ACDelco",
-    precio: "27.490",
-    descuento: "30.544",
-    cantidad: 1,
-    categoria: "Aceites",
-    imagen: "https://ar.moovelub.com/mobil/grasa-para-automovil/images/00000000308.png",
+  mounted() {
+    this.carouselTrack = this.$refs.carouselTrack;
   },
-  {
-    nombre: "Aceite 5W30 Cuarto",
-    marca: "Motorcraft",
-    precio: "37.639",
-    descuento: "41.021",
-    cantidad: 1,
-    categoria: "Aceites",
-    imagen: "https://autoxpert.co/wp-content/uploads/2024/09/aceite-mobil.png",
+  methods: {
+    aumentar(producto) {
+      producto.cantidad++;
+    },
+    disminuir(producto) {
+      if (producto.cantidad > 1) producto.cantidad--;
+    },
+    nextSlide() {
+      if (this.carouselTrack) {
+        this.carouselTrack.scrollLeft += this.carouselTrack.clientWidth;
+      }
+    },
+    prevSlide() {
+      if (this.carouselTrack) {
+        this.carouselTrack.scrollLeft -= this.carouselTrack.clientWidth;
+      }
+    },
+    addToCart(producto) {
+      this.cartStore.addToCart(producto);
+    },
   },
-]);
-
-// Filtrar productos según la categoría no  funciona 
-const productosFiltrados = computed(() =>
-  productos.value.filter((p) => p.categoria === categoriaSeleccionada.value)
-);
-
-// Métodos
-const aumentar = (producto) => {
-  producto.cantidad++;
 };
-
-const disminuir = (producto) => {
-  if (producto.cantidad > 1) producto.cantidad--;
-};
-
-// Carrusel para futuro mover slides
-const nextSlide = () => {};
-const prevSlide = () => {};
 </script>
 
 <style scoped>
@@ -231,5 +272,20 @@ const prevSlide = () => {};
   font-size: 2rem;
   cursor: pointer;
   padding: 5px 10px;
+}
+
+.btn-añadir {
+  background: #2563eb;
+  color: white;
+  font-size: 13px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+  margin-top: 10px;
+  width: 100%;
+}
+.btn-añadir:hover {
+  background: #1d4ed8;
 }
 </style>

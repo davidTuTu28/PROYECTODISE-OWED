@@ -1,24 +1,11 @@
 <template>
   <div id="app">
-    
-    <BannerComponents />
-    <BannerimagenComponents/>
-    <OfertasComponents/>
-    <RepuestosComponents/>
-    <BateriasComponents/>
-    <footerComponents/>
-    
+    <router-view />
   </div>
 </template>
 
 <script setup>
-import BannerComponents from './components/BannerComponents.vue'
-import BannerimagenComponents from './components/BannerimagenComponents.vue';
-import OfertasComponents from './components/OfertasComponents.vue';
-import RepuestosComponents from './components/RepuestosComponents.vue';
-import BateriasComponents from './components/BateriasComponents.vue';
-import footerComponents from './components/footerComponents.vue';
-
+// El router-view renderizará automáticamente el componente correspondiente a la ruta actual
 </script>
 
 <style>

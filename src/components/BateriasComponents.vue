@@ -24,7 +24,7 @@
             <span>{{ bateria.cantidad }}</span>
             <button @click="aumentarCantidad(index)">+</button>
           </div>
-          <button class="btn-añadir">Añadir</button>
+          <button class="btn-añadir" @click="addToCart(bateria)">Añadir al Carrito</button>
         </div>
       </div>
     </div>
@@ -36,6 +36,7 @@ import { reactive } from "vue";
 import banner1 from "@/assets/bateria1.png";
 import banner2 from "@/assets/bateria2.png";
 import banner3 from "@/assets/bateria3.png";
+import { useCartStore } from '@/stores/cart'
 
 const baterias = reactive([
   {
@@ -64,6 +65,8 @@ const baterias = reactive([
   },
 ]);
 
+const cartStore = useCartStore()
+
 function aumentarCantidad(index) {
   baterias[index].cantidad++;
 }
@@ -71,6 +74,10 @@ function disminuirCantidad(index) {
   if (baterias[index].cantidad > 1) {
     baterias[index].cantidad--;
   }
+}
+
+function addToCart(bateria) {
+  cartStore.addToCart(bateria)
 }
 </script>
 
